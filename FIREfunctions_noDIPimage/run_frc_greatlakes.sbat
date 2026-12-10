@@ -1,0 +1,20 @@
+#!/bin/bash
+# Template: FIRE resolution with the DIPimage-free FRC functions on Great Lakes.
+# Edit the account, the repository path and the MATLAB command, then: sbatch run_frc_greatlakes.sbat
+# The log is written to frc_<jobid>.log in the folder you submit from; check with: squeue -u $USER
+#SBATCH --job-name=frc
+#SBATCH --account=sveatch0
+#SBATCH --partition=standard
+#SBATCH --nodes=1
+#SBATCH --ntasks=1
+#SBATCH --cpus-per-task=1
+#SBATCH --mem=8g
+#SBATCH --time=01:00:00
+#SBATCH --output=frc_%j.log
+
+module load matlab
+
+REPO=$HOME/Mean-Shift-Drift-Correction   # where the repository was cloned
+
+# Replace example_FRC_noDIPimage with your own script (it must addpath FIREfunctions_noDIPimage)
+matlab -batch "addpath('$REPO'); addpath('$REPO/FIREfunctions_noDIPimage'); example_FRC_noDIPimage"

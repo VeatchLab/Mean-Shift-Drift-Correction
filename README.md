@@ -12,6 +12,8 @@ To run the software, first install a C compiler compatible to your version of MA
 
 to compile the source code into MEX files appropriate for your platform. Sample MEX files, compiled by gcc and MinGW64, are provided in the distribution, but these may not be compatible with other compilers. The software has been tested on Red Hat Enterprise Linux, Version 8.2 (MATLAB 2016b and 2019b) and Windows 10 Enterprise Version 20H2 (MATLAB 2019a).
 
+FRC without DIPimage (e.g. on a cluster such as Great Lakes): see FIREfunctions_noDIPimage/README.md and example_FRC_noDIPimage.m.
+
 ## Attributions
 "Fcrosspairs.c" and "Fcrosspairs_3D.c" are adapted from functions contained in the R package spatstat (https://spatstat.org/), by Adrian Baddeley, Ege Rubak, and Rolf Turner.
 
