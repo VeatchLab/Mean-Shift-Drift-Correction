@@ -14,13 +14,13 @@
 function out = isect(x,a,b)
 % Avoid being in menu
 if nargin==1
-   if ischar(varargin{1}) & strcmp(varargin{1},'DIP_GetParamList')
+   if ischar(x) && strcmp(x,'DIP_GetParamList')   % was varargin{1}, which is not an input here: a parse error in newer MATLAB (e.g. R2022a)
       out = struct('menu','none');
       return
    end
 end
 
-if (size(x)~= size(a)) OR (size(x)~= size(b))
+if (size(x)~= size(a)) | (size(x)~= size(b))   % was OR, which is not a MATLAB function
     error('x, a, and b must have the same size.');
 end
 

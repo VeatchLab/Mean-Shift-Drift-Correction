@@ -71,7 +71,7 @@ masky = [38703 41390 44556 46331 45036 43597 40430 38607 37936 38607 38703];
 
 tokeep = zeros(size(shifteddata, 1), 1);
 for i = 1:numel(tokeep)
-    if inpolygon(shifteddata(i,1), shifteddata(i,1), maskx, masky)
+    if inpolygon(shifteddata(i,1), shifteddata(i,2), maskx, masky)
         tokeep(i) = 1;
     end
 end
